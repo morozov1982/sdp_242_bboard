@@ -16,9 +16,20 @@
     <nav>
         <a href="{% url 'bboard:index' %}">Главная</a>
         <a href="{% url 'bboard:add' %}">Добавить</a>
+
         {% for rubric in rubrics %}
-            <a href="{% url 'bboard:by_rubric' rubric.pk %}">{{ rubric.name }}</a>
+            {% comment 'Доделать до завтра!' %}
+                <p>Здесь будет список объявлений</p>
+            {% endcomment %}
+
+            {% url 'bboard:by_rubric' rubric_id=rubric.pk as rubric_url %}
+
+            {# <a href="{% url 'bboard:by_rubric' rubric.pk %}"> #}
+            {# <a href="{% url 'bboard:by_rubric' rubric_id=rubric.pk %}"> #}
+            <a href="{{ rubric_url }}">
+                {{ rubric.name }}</a>
         {% endfor %}
+
     </nav>
 
     <section>

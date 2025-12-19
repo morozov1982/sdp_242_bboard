@@ -2,16 +2,23 @@
 
 {% block content %}
 
-    {% for bb in bbs %}
-    <div>
-        <h2>
-            <a href="{% url 'bboard:detail' pk=bb.pk %}">{{ bb.title }}</a>
-        </h2>
-        <p>{{ bb.content }}</p>
-        <p>
-            <a href="{% url 'bboard:by_rubric' bb.rubric.pk %}">{{ bb.rubric.name }}</a>
-        </p>
-        <p>{{ bb.published|date:"d.m.Y H:i:s" }}</p>
-    </div>
-    {% endfor %}
+    {% if bbs %}
+        {% for bb in bbs %}
+        <div>
+            <h2>
+                <a href="{% url 'bboard:detail' pk=bb.pk %}">{{ bb.title }}</a>
+            </h2>
+            <p>{{ bb.content }}</p>
+            <p>
+                <a href="{% url 'bboard:by_rubric' bb.rubric.pk %}">{{ bb.rubric.name }}</a>
+            </p>
+            <p>{{ bb.published|date:"d.m.Y H:i:s" }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <h2>Объявлений нет</h2>
+    {% endif %}
+
+
+
 {% endblock %}

@@ -6,7 +6,7 @@
     <p>Рубрика: {{ bb.rubric.name }}</p>
     <h2>{{ bb.title }}</h2>
     <p>{{ bb.content }}</p>
-    <p>Цена: {{ bb.price }} тг.</p>
+    <p>Цена: {{ bb.price|floatformat:'2g' }} тг.</p>
 
     <p>
         <a href="{% url 'bboard:edit' bb.pk %}">
