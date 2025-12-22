@@ -5,6 +5,8 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Главная{% endblock %} :: Доска объявлений</title>
+
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
@@ -20,6 +22,8 @@
         <p>Содержимое базового шаблона</p>
         {% endblock %}
     </section>
+
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
 
 </body>
 </html>
