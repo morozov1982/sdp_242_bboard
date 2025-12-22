@@ -13,27 +13,11 @@
         <h1>Объявления</h1>
     </header>
 
-    <nav>
-        <a href="{% url 'bboard:index' %}">Главная</a>
-        <a href="{% url 'bboard:add' %}">Добавить</a>
-
-        {% for rubric in rubrics %}
-            {% comment 'Доделать до завтра!' %}
-                <p>Здесь будет список объявлений</p>
-            {% endcomment %}
-
-            {% url 'bboard:by_rubric' rubric_id=rubric.pk as rubric_url %}
-
-            {# <a href="{% url 'bboard:by_rubric' rubric.pk %}"> #}
-            {# <a href="{% url 'bboard:by_rubric' rubric_id=rubric.pk %}"> #}
-            <a href="{{ rubric_url }}">
-                {{ rubric.name }}</a>
-        {% endfor %}
-
-    </nav>
+    {% include 'layout/inc/main_menu.html' %}
 
     <section>
         {% block content %}
+        <p>Содержимое базового шаблона</p>
         {% endblock %}
     </section>
 
