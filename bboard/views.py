@@ -1,3 +1,6 @@
+from django.contrib.auth import get_user
+from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.paginator import Paginator
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, get_list_or_404
@@ -14,6 +17,21 @@ from bboard.models import Bb, Rubric
 
 
 def index(request):
+    if request.user.is_authenticated:
+        pass
+
+    current_user = get_user(request)
+    if current_user.is_authenticated:
+        pass
+
+    if request.user.has_perm('bboard.add_rubric'):
+        pass
+
+    if request.user.has_perms(('bboard.add_rubric',
+                               'bboard.change_rubric',
+                               'bboard.delete_rubric')):
+        pass
+
     rubrics = Rubric.objects.all()
     bbs = Bb.objects.all()
 
@@ -38,7 +56,9 @@ def by_rubric(request, rubric_id):
     return render(request, 'by_rubric.html', context)
 
 
-class BbCreateView(CreateView):
+class BbCreateView(LoginRequiredMixin, CreateView):
+# class BbCreateView(PermissionRequiredMixin, CreateView):
+#     permission_required = ('bboard.add_bb', 'bboard.change_bb', 'bboard.delete_bb')
     template_name = 'bboard/bb_create.html'
     form_class = BbForm
     initial = {'price': 0.0}
@@ -64,6 +84,9 @@ class BbEditView(UpdateView):
         return context
 
 
+# @login_required
+# @login_required(login_url='/accounts/login/')
+@permission_required('bboard.change_bb')
 def edit(request, pk):
     bb = Bb.objects.get(pk=pk)
     if request.method == 'POST':

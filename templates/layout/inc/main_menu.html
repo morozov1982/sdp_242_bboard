@@ -1,6 +1,19 @@
 <nav>
     <a href="{% url 'bboard:index' %}">Главная</a>
+
+    {# {% if 'bboard.add_bb' in perms %} #}
+    {% if perms.bboard.add_bb %}
     <a href="{% url 'bboard:add' %}">Добавить</a>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+    <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Выйти</button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
 
     {% for rubric in rubrics %}
         {% comment 'Доделать до завтра!' %}
