@@ -1,38 +1,13 @@
 from django import forms
 from django.contrib.auth.models import User
+from django.core import validators
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.forms import ModelForm, DecimalField
 from django.forms.models import modelform_factory
 from django.forms.widgets import Select
 
-from bboard.models import Bb, Rubric
-
-
-# class BbForm(ModelForm):
-#     class Meta:
-#         model = Bb
-#         fields = ('title', 'content', 'price', 'rubric')
-
-
-# BbForm = modelform_factory(
-#     Bb,
-#     fields=('title', 'content', 'price', 'rubric'),
-#     labels={'title': 'Название товара'},
-#     help_texts={'rubric': 'Не забудьте выбрать рубрику!'},
-#     field_classes={'price': DecimalField},
-#     widgets={'rubric': Select(attrs={'size': 8})},
-# )
-
-
-# class BbForm(ModelForm):
-#     class Meta:
-#         model = Bb
-#         fields = ('title', 'content', 'price', 'rubric')
-#         labels = {'title': 'Название товара'}
-#         help_texts = {'rubric': 'Не забудьте выбрать рубрику!'}
-#         field_classes = {'price': DecimalField}
-#         widgets = {'rubric': Select(attrs={'size': 8})}
+from bboard.models import Bb, Rubric, Img
 
 
 class BbForm(ModelForm):
@@ -80,24 +55,6 @@ class BbForm(ModelForm):
         fields = ('title', 'content', 'price', 'rubric')
 
 
-# class BbForm(ModelForm):
-#     price = forms.DecimalField(
-#         label='Цена',
-#         decimal_places=2,
-#     )
-#     rubric = forms.ModelChoiceField(
-#         queryset=Rubric.objects.all(),
-#         label='Рубрика',
-#         help_text='Не забудьте выбрать рубрику!',
-#         widget=forms.widgets.Select(attrs={'size': 8}),
-#     )
-#
-#     class Meta:
-#         model = Bb
-#         fields = ('title', 'content', 'price', 'rubric')
-#         labels = {'title': 'Название товара'}
-
-
 class RegisterUserForm(forms.ModelForm):
     password1 = forms.CharField(label='Пароль')
     password2 = forms.CharField(label='Пароль (повторно)')
@@ -106,3 +63,22 @@ class RegisterUserForm(forms.ModelForm):
         model = User
         fields = ('username', 'email', 'password1', 'password2',
                   'first_name', 'last_name')
+
+
+class ImgForm(forms.ModelForm):
+    img = forms.ImageField(
+        label='Изображение',
+        validators=[validators.FileExtensionValidator(
+            allowed_extensions=('gif', 'jpg', 'png'))],
+        error_messages={
+            'invalid_extension': 'Этот формат не поддерживается',
+        }
+    )
+    desc = forms.CharField(
+        label='Описание',
+        widget=forms.widgets.Textarea(),
+    )
+
+    class Meta:
+        model = Img
+        fields = '__all__'

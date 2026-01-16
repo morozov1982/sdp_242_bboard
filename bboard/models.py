@@ -1,7 +1,13 @@
+from datetime import datetime
+from os.path import splitext
+
 from django.core import validators
 from django.core.exceptions import ValidationError
 from django.db import models
 
+
+def get_timestamp_path(instance, filename):
+    return f'{datetime.now().timestamp()}{splitext(filename)[1]}'
 
 def get_min_length():
     min_length = 4
@@ -118,6 +124,10 @@ class Bb(models.Model):
         verbose_name='Рубрика',
     )
 
+    # archive = models.FileField(upload_to='archives/')
+    # archive = models.FileField(upload_to='archives/%Y/%m/%d/')
+    # archive = models.FileField(upload_to=get_timestamp_path)
+
     def __str__(self):
         return f'Объявление: {self.title}'
 
@@ -156,3 +166,16 @@ class Bb(models.Model):
         verbose_name = 'Объявление'
         verbose_name_plural = 'Объявления'
         ordering = ['-published']
+
+
+class Img(models.Model):
+    img = models.ImageField(
+        verbose_name='Изображение',
+        upload_to=get_timestamp_path,
+    )
+
+    desc = models.TextField(verbose_name='Описание')
+
+    class Meta:
+        verbose_name = 'Изображение'
+        verbose_name_plural = 'Изображения'

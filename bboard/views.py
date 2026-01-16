@@ -12,8 +12,8 @@ from django.views.generic.list import ListView
 from django.views.generic.detail import DetailView
 from django.views.generic.base import TemplateView
 
-from bboard.forms import BbForm
-from bboard.models import Bb, Rubric
+from bboard.forms import BbForm, ImgForm
+from bboard.models import Bb, Rubric, Img
 
 
 def index(request):
@@ -172,3 +172,18 @@ def bb_detail(request, bb_id):
     bb = get_object_or_404(Bb, pk=bb_id)
     context = {'bb': bb}
     return render(request, 'bb_detail.html', context)
+
+
+def add_img(request):
+    if request.method == 'POST':
+        form = ImgForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return HttpResponseRedirect(reverse('bboard:index'))
+    else:
+        form = ImgForm()
+
+    imgs = Img.objects.all()
+
+    context = {'form': form, 'imgs': imgs}
+    return render(request, 'bboard/add_img.html', context)
