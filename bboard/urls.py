@@ -5,7 +5,8 @@ from bboard.models import Bb
 from bboard.views import (index, by_rubric, BbCreateView,
                           add, add_and_save,
                           BbRubricBbsView, BbDetailView, BbEditView, BbDeleteView,
-                          add_img)
+                          add_img,
+                          api_rubrics, api_rubric_detail)
 
 app_name = 'bboard'
 
@@ -24,6 +25,9 @@ urlpatterns = [
     path('delete/<int:pk>/', BbDeleteView.as_view(), name='delete'),
 
     path('addimg/', add_img, name='add_img'),
+
+    path('api/v1/rubrics/<int:pk>/', api_rubric_detail),
+    path('api/v1/rubrics/', api_rubrics),
 
     path('', index, name='index'),
 ]
